@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Wishes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      background: linear-gradient(135deg, #f8d7e5, #ffe6f2);
+      overflow: hidden;
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      padding: 40px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .slide {
+      display: none;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #444;
+      animation: fadeIn 3s;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      color: #e6399b;
+      animation: pulse 10s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .nav-btns {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #e6399b;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 0 10px;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c0277b;
+    }
+
+    /* credit style */
+    .credit {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #555;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow-container">
+    <div class="slide active">💍 Congratulations on your Nikkah, Khansa & Yasir!</div>
+    <div class="slide">🌸 May Allah ﷻ bless this union with love, barakah, and endless happiness.</div>
+    <div class="slide">🕌 May He keep your hearts united in faith and fill your home with sakinah, mawaddah, and rahmah (tranquility, love, and mercy).</div>
+    <div class="slide">🤲 بَارَكَ ٱللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+    <div class="slide">Two souls, one heart — wishing you both a lifetime of togetherness 💕</div>
+    <div class="slide">Wishing you a magical beginning to your forever story ✨</div>
+    <div class="heart">❤️</div>
+    
+    <div class="nav-btns">
+      <button onclick="prevSlide()">◀ Prev</button>
+      <button onclick="nextSlide()">Next ▶</button>
+    </div>
+  </div>
+
+  <div class="credit">
+    — With love, from your friend, Tooba 💕
+  </div>
+
+  <script>
+    let slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if(i === index) slide.classList.add('active');
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    // Auto-play slides every 5 seconds
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
